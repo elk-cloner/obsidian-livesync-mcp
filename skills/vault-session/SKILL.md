@@ -1,6 +1,6 @@
 ---
 name: vault-session
-description: End-of-session review for the knowledge vault: read the whole conversation, propose a batch of writes (findings, decisions, records, questions, task updates, concept reviews, area CLAUDE.md state), and apply only what the user approves. Use when the user says 'wrap up', 'capture this session', 'save what we covered', 'end of session', or a long learning or build session winds down with several things worth filing. It runs structural lint before proposing and refreshes the area's Current state and Known gaps. Not for single captures (use the vault-capture-* skills).
+description: "End-of-session review for the knowledge vault: read the whole conversation, propose a batch of writes (findings, decisions, records, questions, task updates, concept reviews, area CLAUDE.md state), and apply only what the user approves. Use when the user says 'wrap up', 'capture this session', 'save what we covered', 'end of session', or a long learning or build session winds down with several things worth filing. It runs structural lint before proposing and refreshes the area's Current state and Known gaps. Not for single captures (use the vault-capture-* skills)."
 ---
 
 # vault-session

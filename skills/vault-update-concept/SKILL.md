@@ -1,6 +1,6 @@
 ---
 name: vault-update-concept
-description: Create or rewrite a concept page in the knowledge vault: the synthesized, current understanding of a subject, or a project's living architecture page. Use when the user says 'update my understanding of X', 'consolidate what I know about Y', 'my model of Z changed', 'rewrite the architecture page', or when enough findings have accumulated against a concept that it needs a review. Concepts are the one mutable layer: rewritten in place, with history in git. Not for atomic facts (vault-capture-finding) or choices (vault-capture-decision).
+description: "Create or rewrite a concept page in the knowledge vault: the synthesized, current understanding of a subject, or a project's living architecture page. Use when the user says 'update my understanding of X', 'consolidate what I know about Y', 'my model of Z changed', 'rewrite the architecture page', or when enough findings have accumulated against a concept that it needs a review. Concepts are the one mutable layer: rewritten in place, with history in git. Not for atomic facts (vault-capture-finding) or choices (vault-capture-decision)."
 ---
 
 # vault-update-concept

@@ -1,25 +1,26 @@
-# Obsidian knowledge vault: self-hosted sync, schema, and Claude skills
+# Obsidian knowledge vault: self-hosted sync, schema and native plugins
 
 > **Start here: [docs/quickstart.md](docs/quickstart.md).** It takes you from
-> an empty server to a first note that Claude writes, in eight steps.
+> an empty server to your first note in eight steps.
 
-This repository gives you a knowledge vault that you own. Claude can read and
-write it from claude.ai on the web and the phone, and from Claude Code. The
-repository has three parts. Each part needs the other two, so they stay
-together.
+Already running the server? See [plugin installation and updates](skills/README.md#install-the-plugins)
+for ChatGPT, Codex and Claude. Installing skills does not grant vault access.
+
+This repository gives you a knowledge vault that you own. Clients with the
+vault connector can read and write it. The repository has three parts.
 
 <img src="docs/blueprints/01-system.svg" alt="Sheet 1, system overview: devices sync encrypted notes through Caddy to CouchDB. The bridge copies them to the mirror. The MCP server gives Claude access to the mirror. Timers make the history, the backup and the staleness check." width="100%">
 
 | Part | What it is | Start here |
 |---|---|---|
-| [`backend/`](backend) | Self-hosted sync for Obsidian (CouchDB + LiveSync), a plain-file mirror on the server, git history, Drive backup, and an MCP server that gives Claude access | [`backend/README.md`](backend/README.md) |
+| [`backend/`](backend) | Self-hosted sync for Obsidian (CouchDB + LiveSync), a plain-file mirror on the server, git history, Drive backup and an MCP server for vault access | [`backend/README.md`](backend/README.md) |
 | [`vault/`](vault) | The vault schema: folder layout, note types, frontmatter, templates, dashboards, and worked examples | [`vault/README.md`](vault/README.md) |
-| [`skills/`](skills) | Claude skills that capture, synthesize and lint notes as the schema tells them, on Claude Code and claude.ai | [`skills/README.md`](skills/README.md) |
+| [`skills/`](skills) | Shared skills for ChatGPT, Codex and Claude to capture, synthesize and lint notes | [`skills/README.md`](skills/README.md) |
 
 ## How the parts fit
 
 - The **backend** moves files between your devices, the mirror on the server,
-  and Claude.
+  and connected assistants.
 - `seed-vault.sh` copies the **schema** from `vault/template` into each vault.
   The schema is the root `CLAUDE.md`, the templates in `_templates` and the
   dashboards in `_bases`. Every note follows it.
@@ -50,8 +51,7 @@ The order of the setup is:
 3. **Devices:** read [`backend/docs/onboarding.md`](backend/docs/onboarding.md).
    Then set the two Obsidian settings for each device in
    [`vault/README.md`](vault/README.md).
-4. **Skills:** read [`skills/README.md`](skills/README.md), for Claude Code and
-   claude.ai.
+4. **Skills:** choose your client in [`skills/README.md`](skills/README.md).
 
 ## Tests
 

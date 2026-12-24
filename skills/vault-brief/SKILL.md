@@ -1,6 +1,6 @@
 ---
 name: vault-brief
-description: Answer a question from the user's own knowledge vault (concepts, findings, decisions, records, questions), separate what the vault says from what it lacks, then offer to file the answer as an output note so good syntheses compound. Use when the user asks 'what do I know about X', 'brief me on Y', 'where did I land on Z', 'what have I learned about', 'catch me up on', or wants their own notes synthesized rather than a general answer. Reading is cross-area: a project question pulls in the topics it uses. Read-only unless the user accepts the offer to file.
+description: "Answer a question from the user's own knowledge vault (concepts, findings, decisions, records, questions), separate what the vault says from what it lacks, then offer to file the answer as an output note so good syntheses compound. Use when the user asks 'what do I know about X', 'brief me on Y', 'where did I land on Z', 'what have I learned about', 'catch me up on', or wants their own notes synthesized rather than a general answer. Reading is cross-area: a project question pulls in the topics it uses. Read-only unless the user accepts the offer to file."
 ---
 
 # vault-brief

@@ -1,6 +1,6 @@
 ---
 name: vault-capture-record
-description: Capture a dated event in a project to the knowledge vault: a milestone, an experiment and its result, an incident, a meeting, a measurement. Use when the user reports something that happened: 'ran the benchmark, got X', 'deployed v2 today', 'ingestion broke last night', 'first end-to-end run worked'. Records are append-only and live only in projects. If the event also establishes a general fact, file that fact separately with capture-finding. Not for topics, decisions or tasks.
+description: "Capture a dated event in a project to the knowledge vault: a milestone, an experiment and its result, an incident, a meeting, a measurement. Use when the user reports something that happened: 'ran the benchmark, got X', 'deployed v2 today', 'ingestion broke last night', 'first end-to-end run worked'. Records are append-only and live only in projects. If the event also establishes a general fact, file that fact separately with capture-finding. Not for topics, decisions or tasks."
 ---
 
 # vault-capture-record

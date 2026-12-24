@@ -1,6 +1,6 @@
 ---
 name: vault-where
-description: Decide where a piece of information belongs in the knowledge vault: which area (topic or project), which note type, and whether it is new or an update to an existing note. Use whenever the user says 'where should this go', 'is this a finding or a decision', 'topic or project', or hands over something to file without saying what it is. Other vault skills use it when placement is unclear. Read-only.
+description: "Decide where a piece of information belongs in the knowledge vault: which area (topic or project), which note type, and whether it is new or an update to an existing note. Use whenever the user says 'where should this go', 'is this a finding or a decision', 'topic or project', or hands over something to file without saying what it is. Other vault skills use it when placement is unclear. Read-only."
 ---
 
 # vault-where

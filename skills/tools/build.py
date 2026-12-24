@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Keep the vault skills self-contained, check them, and package them.
 
-    python3 skills/tools/build.py sync      copy _shared/ into every skill's references/
+    python3 skills/tools/build.py sync      refresh shared references and Codex manifest
     python3 skills/tools/build.py check     fail if a copy drifted or a SKILL.md is invalid
     python3 skills/tools/build.py check --tag skills-vX.Y.Z
                                             also fail unless X.Y.Z is the plugin.json version
-    python3 skills/tools/build.py package   sync, check, then write dist/<skill>.zip
+    python3 skills/tools/build.py package   sync, check, then write skill and plugin ZIPs
 
 Why copies: claude.ai uploads each skill as its own zip, and Claude Code does
 not promise a plugin skill can read outside its folder. So the shared rules are
@@ -28,12 +28,13 @@ REPO = SKILLS.parent
 SHARED = SKILLS / "_shared"
 DIST = REPO / "dist"
 PLUGIN_JSON = SKILLS / ".claude-plugin" / "plugin.json"
+CODEX_JSON = SKILLS / ".codex-plugin" / "plugin.json"
 
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 NAME_MAX = 64
 DESCRIPTION_MAX = 1024
 PREFIX = "vault-"
-SKIP_IN_ZIP = {"__pycache__", ".DS_Store"}
+SHARED_FILES = ("access.md",)
 TAG_RE = re.compile(r"^skills-v(\d+\.\d+\.\d+)$")
 
 
@@ -56,26 +57,43 @@ def frontmatter(text: str) -> dict[str, str]:
     return fields
 
 
+def manifest() -> dict:
+    # Only portable metadata belongs in uploads. Never copy client settings.
+    source = json.loads(PLUGIN_JSON.read_text(encoding="utf-8"))
+    return {key: source[key] for key in ("name", "version", "description", "author")}
+
+
+def codex_manifest() -> str:
+    # The Git catalog points directly at skills/. Codex needs a nonempty
+    # relative path after the ./ prefix to discover skills at this root.
+    return json.dumps({**manifest(), "skills": "./."}, indent=2) + "\n"
+
+
 def sync() -> None:
+    CODEX_JSON.parent.mkdir(exist_ok=True)
+    CODEX_JSON.write_text(codex_manifest(), encoding="utf-8")
     for skill in skill_dirs():
         target = skill / "references"
         target.mkdir(exist_ok=True)
-        for src in sorted(SHARED.iterdir()):
-            if src.is_file():
-                shutil.copyfile(src, target / src.name)
+        for name in SHARED_FILES:
+            shutil.copyfile(SHARED / name, target / name)
     print(f"synced {SHARED.relative_to(REPO)} into {len(skill_dirs())} skills")
 
 
 def check(tag: str | None = None) -> int:
     problems: list[str] = []
+    if not CODEX_JSON.exists() or CODEX_JSON.read_text(encoding="utf-8") != codex_manifest():
+        problems.append("Codex manifest missing or stale (run: python3 skills/tools/build.py sync)")
+    version = manifest()["version"]
+    if not TAG_RE.fullmatch("skills-v" + version):
+        problems.append("plugin version must be X.Y.Z")
     if tag is not None:
-        version = json.loads(PLUGIN_JSON.read_text(encoding="utf-8")).get("version", "")
         match = TAG_RE.match(tag)
         if not match:
             problems.append(f"tag {tag!r} must look like skills-vX.Y.Z (for example skills-v{version or '1.0.0'})")
         elif match.group(1) != version:
             problems.append(f"tag {tag!r} does not match version {version!r} in {PLUGIN_JSON.relative_to(REPO)}")
-    shared = {p.name: p.read_bytes() for p in SHARED.iterdir() if p.is_file()}
+    shared = {name: (SHARED / name).read_bytes() for name in SHARED_FILES}
     skills = skill_dirs()
     if not skills:
         problems.append("no skills found")
@@ -85,6 +103,13 @@ def check(tag: str | None = None) -> int:
         text = (skill / "SKILL.md").read_text(encoding="utf-8")
         fm = frontmatter(text)
         name, description = fm.get("name", ""), fm.get("description", "")
+        if description.startswith('"'):
+            try:
+                description = json.loads(description)
+            except json.JSONDecodeError:
+                problems.append(f"{rel}: invalid quoted description")
+        elif ": " in description:
+            problems.append(f"{rel}: quote descriptions containing a colon followed by a space")
 
         if name != skill.name:
             problems.append(f"{rel}: name {name!r} does not match the folder")
@@ -99,7 +124,7 @@ def check(tag: str | None = None) -> int:
         if "../" in text:
             problems.append(f"{rel}: SKILL.md points outside its folder ('../'); claude.ai zips cannot follow that")
         if "references/access.md" not in text:
-            problems.append(f"{rel}: SKILL.md does not tell Claude to read references/access.md")
+            problems.append(f"{rel}: SKILL.md must reference references/access.md")
 
         for fname, content in shared.items():
             copy = skill / "references" / fname
@@ -116,20 +141,36 @@ def check(tag: str | None = None) -> int:
     return 0
 
 
+def write_zip(name: str, files: dict[str, bytes]) -> None:
+    out = DIST / name
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as archive:
+        for path, data in files.items():
+            archive.writestr(path, data)
+    print(f"wrote {out.name}")
+
+
 def package() -> int:
     sync()
     if check():
         return 1
     DIST.mkdir(exist_ok=True)
+    bundle = {}
     for skill in skill_dirs():
-        out = DIST / f"{skill.name}.zip"
-        with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as zf:
-            # claude.ai wants one top-level folder named like the skill.
-            for path in sorted(skill.rglob("*")):
-                if path.is_dir() or SKIP_IN_ZIP & set(path.parts):
-                    continue
-                zf.write(path, Path(skill.name) / path.relative_to(skill))
-        print(f"wrote {out.relative_to(REPO)}")
+        # Explicit payload: never ship local settings, caches or vault data.
+        paths = ["SKILL.md", *(f"references/{name}" for name in SHARED_FILES)]
+        if skill.name == "vault-lint":
+            paths.append("scripts/lint.py")
+        files = {f"{skill.name}/{path}": (skill / path).read_bytes() for path in paths}
+        write_zip(f"{skill.name}.zip", files)
+        bundle.update({f"skills/{path}": data for path, data in files.items()})
+
+    # Uploaded bundles use the standard skills/ layout, unlike the Git source.
+    metadata = (json.dumps(manifest(), indent=2) + "\n").encode()
+    overlay = json.dumps({**manifest(), "skills": "./skills/"}, indent=2).encode()
+    write_zip("obsidian-openai.zip", {
+        "plugin.json": metadata, ".codex-plugin/plugin.json": overlay, **bundle,
+    })
+    write_zip("obsidian-claude.zip", {".claude-plugin/plugin.json": metadata, **bundle})
     return 0
 
 
