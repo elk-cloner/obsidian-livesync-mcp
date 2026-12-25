@@ -63,10 +63,22 @@ def manifest() -> dict:
     return {key: source[key] for key in ("name", "version", "description", "author")}
 
 
-def codex_manifest() -> str:
+def codex_manifest(skills_path: str = "./.") -> str:
     # The Git catalog points directly at skills/. Codex needs a nonempty
     # relative path after the ./ prefix to discover skills at this root.
-    return json.dumps({**manifest(), "skills": "./."}, indent=2) + "\n"
+    metadata = manifest()
+    interface = {
+        "displayName": "Obsidian Vault",
+        "shortDescription": "Organize notes and tasks in your Obsidian vault",
+        "longDescription": (
+            "Summarize your notes, capture decisions, and track tasks in Obsidian. "
+            "Connect your vault MCP server separately or use a local vault in Codex."
+        ),
+        "developerName": metadata["author"]["name"],
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+    }
+    return json.dumps({**metadata, "skills": skills_path, "interface": interface}, indent=2) + "\n"
 
 
 def sync() -> None:
@@ -166,7 +178,7 @@ def package() -> int:
 
     # Uploaded bundles use the standard skills/ layout, unlike the Git source.
     metadata = (json.dumps(manifest(), indent=2) + "\n").encode()
-    overlay = json.dumps({**manifest(), "skills": "./skills/"}, indent=2).encode()
+    overlay = codex_manifest("./skills/").encode()
     write_zip("obsidian-openai.zip", {
         "plugin.json": metadata, ".codex-plugin/plugin.json": overlay, **bundle,
     })

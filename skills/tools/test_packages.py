@@ -15,6 +15,12 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(build.REPO / plugin["source"], build.SKILLS)
         codex = json.loads(build.CODEX_JSON.read_text())
         self.assertEqual(codex.pop("skills"), "./.")
+        interface = codex.pop("interface")
+        for field in ("displayName", "shortDescription", "longDescription",
+                      "developerName", "category"):
+            self.assertIsInstance(interface[field], str)
+            self.assertTrue(interface[field].strip(), field)
+        self.assertEqual(interface["capabilities"], ["Read", "Write"])
         self.assertEqual(codex, build.manifest())
 
     def check_archive(self, filename, expected):
@@ -47,8 +53,9 @@ class ReleaseTests(unittest.TestCase):
                 if client == "openai":
                     overlay = ".codex-plugin/plugin.json"
                     expected[overlay] = archive.read(overlay)
+                    codex = json.loads(build.CODEX_JSON.read_text())
                     self.assertEqual(json.loads(expected[overlay]),
-                                     {**build.manifest(), "skills": "./skills/"})
+                                     {**codex, "skills": "./skills/"})
             self.assertEqual(json.loads(manifest), build.manifest())
             self.check_archive(filename, {path: manifest, **expected})
 
