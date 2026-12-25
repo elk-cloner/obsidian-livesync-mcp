@@ -88,7 +88,7 @@ Do not assume background updates. See [marketplace documentation](https://develo
 
 ### ChatGPT web and mobile
 
-1. On web, use Plugins → Add → Upload plugin archive, if available.
+1. On web, open Plugins and select **Add ZIP file** or **Upload plugin archive**, if available.
    Choose `obsidian-openai.zip`. For an update, use **Upload new version**.
    [Workspace GitHub imports](https://help.openai.com/en/articles/20001504-importing-and-syncing-plugin-marketplaces-from-github)
    can sync daily; a desktop Git install is separate.
