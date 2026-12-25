@@ -1,6 +1,6 @@
 ---
 name: vault-learning-path
-description: Maintain a topic's learning-path.md: the sequenced tutorial someone else could follow to learn the subject, where each step links the concept taught, the source it came from, the findings that mattered, and the project task where it was applied. Use when the user says 'add this to the learning path', 'where does this fit in the path', 'update the path', 'how does my path look', or after a capture skill asks whether a finding is a waypoint. Topics only; projects link into it through the apply step.
+description: "Maintain a topic's learning-path.md: the sequenced tutorial someone else could follow to learn the subject, where each step links the concept taught, the source it came from, the findings that mattered, and the project task where it was applied. Use when the user says 'add this to the learning path', 'where does this fit in the path', 'update the path', 'how does my path look', or after a capture skill asks whether a finding is a waypoint. Topics only; projects link into it through the apply step."
 ---
 
 # vault-learning-path

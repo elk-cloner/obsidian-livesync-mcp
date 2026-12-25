@@ -3,7 +3,7 @@
 # To release: bump "version" in skills/.claude-plugin/plugin.json, commit, then
 #   git tag skills-vX.Y.Z && git push origin skills-vX.Y.Z
 # The tag must match the version, or the check step fails. This workflow then
-# builds one zip per skill and attaches them to a GitHub release for the tag.
+# builds two plugin archives and one ZIP per skill.
 
 name: skills-release
 
@@ -28,8 +28,11 @@ jobs:
       - name: Check skills and tag
         run: python3 skills/tools/build.py check --tag "$GITHUB_REF_NAME"
 
-      - name: Package skills
-        run: python3 skills/tools/build.py package
+      - name: Package and verify both plugins and individual skills
+        run: |
+          python3 -m pip install PyYAML==6.0.3
+          python3 skills/tools/build.py package
+          python3 skills/tools/test_packages.py
 
       - name: Create release
         env:
@@ -41,7 +44,19 @@ jobs:
             exit 1
           fi
           cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
-          **claude.ai:** in Settings → Capabilities → Skills, remove your old `vault-*` skills. Then download the zips below and upload each one.
+          **ChatGPT:** upload `obsidian-openai.zip` as a plugin where supported.
+          **Claude:** upload `obsidian-claude.zip` as a plugin OR use the individual `vault-*.zip` skills.
+          Connect your own vault MCP server separately. Do not enable duplicate copies.
+
+          **Codex:**
+
+          ```
+          codex plugin marketplace add elk-cloner/obsidian-livesync-mcp
+          codex plugin add vault@obsidian-livesync-mcp
+          ```
+
+          For updates, run `codex plugin marketplace upgrade obsidian-livesync-mcp`.
+          See the [client guide](https://github.com/elk-cloner/obsidian-livesync-mcp/blob/main/skills/README.md) for access and refresh steps.
 
           **Claude Code:**
 

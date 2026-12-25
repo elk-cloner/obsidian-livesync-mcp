@@ -10,14 +10,20 @@ This file is copied into every skill from `skills/_shared/access.md` in the repo
 
 Use one mode for the whole session. Do not mix two vault roots.
 
-1. If the vault MCP tools are available (`list_vaults`, `read_note`, `write_note`), use MCP mode.
-2. Otherwise use filesystem mode.
+1. Prefer the vault MCP connector. Match tool names even if the client adds a
+   plugin prefix. Use available reads even if writes are disabled. If sign-in
+   fails, ask the user to reconnect. Do not switch to a different copy.
+2. Use filesystem mode only with access to the user's real local vault.
+   A chat sandbox, a plugin folder and the repository template are not vaults.
+3. If neither route works, explain what is unavailable. Offer an **unsaved
+   draft** in chat when useful. Do not claim to have searched or saved notes.
 
 ## 2. Find the vault
 
 ### MCP mode
 
-1. Call `list_vaults`.
+1. Call `list_vaults`. If unavailable, use only a known vault name supplied
+   by the user. If no vault is accessible, stop.
 2. If it lists one vault, use it.
 3. If it lists more than one vault, ask the user which one. Ask once per session.
 4. Paths are relative to the vault root.
@@ -56,6 +62,13 @@ All dates and times are UTC. `<today>` in a skill means the UTC date.
 Do not guess a date. Do not use the date from the conversation. Do not use a local time zone.
 
 ## 5. Write
+
+Before any change, check that you can complete all required operations,
+including the UTC lookup, link checks and log append. In MCP mode this means
+`vault_now`, `append_note` and the tools for the specific change. Structural
+lint also writes a report. If a required tool is missing, skip the change
+and offer an unsaved draft. If a write fails, report what succeeded and what
+remains unconfirmed. Read back the target before retrying to avoid duplicates.
 
 Follow section "Write rules for skills" of the vault `CLAUDE.md`. In short:
 

@@ -1,6 +1,6 @@
 ---
 name: vault-capture-question
-description: Open, answer, or drop a question in the knowledge vault. Use when the user says 'I don't understand X yet', 'open question', 'need to figure out', 'this is the missing piece', or when a new finding answers a question that was open. Questions are the gap list: Bases show them, tasks can be blocked by them, and the learning path draws its next step from them. Not for tasks (vault-task) or facts (vault-capture-finding).
+description: "Open, answer, or drop a question in the knowledge vault. Use when the user says 'I don't understand X yet', 'open question', 'need to figure out', 'this is the missing piece', or when a new finding answers a question that was open. Questions are the gap list: Bases show them, tasks can be blocked by them, and the learning path draws its next step from them. Not for tasks (vault-task) or facts (vault-capture-finding)."
 ---
 
 # vault-capture-question

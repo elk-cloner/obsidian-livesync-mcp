@@ -1,6 +1,6 @@
 ---
 name: vault-init-area
-description: Create a new topic or project area in the knowledge vault with the base folder layout, an area CLAUDE.md, README.md, a dashboard Base, and (for topics) a learning-path stub; also sets the current-area marker. Use when the user starts learning a new subject or starts a project they want tracked: 'set up a topic for X', 'new project folder for Y', 'start tracking Z'. Not for individual notes; use the capture skills for those.
+description: "Create a new topic or project area in the knowledge vault with the base folder layout, an area CLAUDE.md, README.md, a dashboard Base, and (for topics) a learning-path stub; also sets the current-area marker. Use when the user starts learning a new subject or starts a project they want tracked: 'set up a topic for X', 'new project folder for Y', 'start tracking Z'. Not for individual notes; use the capture skills for those."
 ---
 
 # vault-init-area

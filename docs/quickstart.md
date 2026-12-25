@@ -1,15 +1,15 @@
 # Quick start
 
-This guide takes you from an empty server to a first note that Claude writes
+This guide takes you from an empty server to a first note that your assistant writes
 into your vault.
 
 ## What you get
 
 You get an Obsidian vault that syncs to all your devices through your own
 server. The sync is end-to-end encrypted. The server keeps a plain-file mirror
-of the vault, a git history and a nightly backup to Google Drive. Claude reads
-and writes the mirror through the MCP server, from claude.ai and from Claude
-Code. The skills tell Claude where each note goes.
+of the vault, a git history and a nightly backup to Google Drive. ChatGPT,
+Codex and Claude can access the mirror through MCP on supported clients.
+The skills tell the assistant where each note goes.
 
 <img src="blueprints/01-system.svg" alt="Sheet 1, system overview: devices sync encrypted notes through Caddy to CouchDB. The bridge copies them to the mirror. The MCP server gives Claude access to the mirror. Timers make the history, the backup and the staleness check." width="100%">
 
@@ -37,7 +37,7 @@ do the step by hand. The **SCRIPT** label means that a script does it.
 | 1 to 4 | One time for each server, with no vault |
 | 5 | One time for each vault |
 | 6 | One time for each device |
-| 7 | One time for each Claude account |
+| 7 | Once per assistant account or local host |
 
 ### 1. DNS (YOU)
 
@@ -220,7 +220,13 @@ Obsidian settings do not sync. Do this step on each device.
 
 **If it fails:** Read [vault/README.md](../vault/README.md).
 
-### 7. Claude (YOU)
+### 7. Connect your assistant (YOU)
+
+For ChatGPT, Codex or a native Claude plugin, follow the
+[client guide](../skills/README.md#install-the-plugins). Install the plugin
+and authorize the connector, then continue to step 8.
+
+Alternatively, use the existing Claude setup below.
 
 **Do this:** First add the connector:
 
@@ -242,7 +248,7 @@ For claude.ai, do these steps:
 
 1. Go to **Settings → Capabilities → Skills**. Remove your old `vault-*` skills.
 2. Download the zips from the [latest release](https://github.com/elk-cloner/obsidian-livesync-mcp/releases/latest).
-3. Upload each zip in **Settings → Capabilities → Skills**.
+3. Upload only the `vault-*.zip` files in **Settings → Capabilities → Skills**.
 
 **Result:** In claude.ai, the connector shows as connected. The `vault-*`
 skills show in the list of skills.
@@ -261,7 +267,7 @@ skills show in the list of skills.
    sudo ./scripts/doctor.sh
    ```
 
-2. In Claude, type: "set up a topic for <subject>".
+2. In your connected assistant, type: "set up a topic for <subject>".
 
 **Result:** Each line of `doctor.sh` starts with ✅. The `vault-init-area`
 skill creates `topics/<slug>/`, and the folder appears on your devices.
