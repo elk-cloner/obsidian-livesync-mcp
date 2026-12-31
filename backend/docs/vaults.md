@@ -101,8 +101,8 @@ you run it before the device connects, it prints a new URI.
 
 ### 4. Seed the schema
 
-A new vault is empty. At the end of the run, if the vault has no root
-`CLAUDE.md`, `add-vault.sh` asks:
+A new vault is empty. At the end of the run, if the vault has neither
+`AGENTS.md` nor `CLAUDE.md` at its root, `add-vault.sh` asks:
 
 ```text
 Seed the knowledge vault schema now? [Y/n]
@@ -121,11 +121,11 @@ sudo ./scripts/seed-vault.sh <name>
 ```
 
 `seed-vault.sh` copies `vault/template` from this repository into the vault
-folder. The copy has the root `CLAUDE.md` (the schema), `README.md`,
+folder. The copy has the root `AGENTS.md` (the schema), `README.md`,
 `log.md`, `_templates/` and `_bases/`. The bridge pushes the files out, and
 the first device receives them in a few seconds.
 
-`seed-vault.sh` refuses to run on a vault that has a root `CLAUDE.md`. It
+`seed-vault.sh` refuses to run on a vault that has either root file. It
 also refuses to overwrite a file. Thus you can safely try it on a vault that
 has notes.
 
@@ -135,7 +135,7 @@ When the schema in this repository changes, update the copy in a vault:
 sudo ./scripts/seed-vault.sh <name> --upgrade
 ```
 
-`--upgrade` replaces only the root `CLAUDE.md`, `_templates/` and `_bases/`.
+`--upgrade` replaces only the root `AGENTS.md`, `_templates/` and `_bases/`.
 It does not change the areas, `log.md`, `README.md` or the current-area
 marker. It commits history before and after, so you can restore the old files
 from git.

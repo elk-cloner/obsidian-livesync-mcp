@@ -33,6 +33,7 @@ jobs:
           python3 -m pip install PyYAML==6.0.3
           python3 skills/tools/build.py package
           python3 skills/tools/test_packages.py
+          python3 skills/tools/test_vault.py
 
       - name: Create release
         env:
@@ -44,6 +45,9 @@ jobs:
             exit 1
           fi
           cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          New vaults use `AGENTS.md`. Updated skills also support existing `CLAUDE.md` files.
+          Update the server and skills before upgrading vault templates.
+
           **ChatGPT:** upload `obsidian-openai.zip` as a plugin where supported.
           **Claude:** upload `obsidian-claude.zip` as a plugin OR use the individual `vault-*.zip` skills.
           Connect your own vault MCP server separately. Do not enable duplicate copies.

@@ -198,7 +198,7 @@ The script sees the device and waits until the upload is quiet for 30 seconds.
 Then it connects the vault to the server. At the end, it asks
 `Seed the knowledge vault schema now? [Y/n]`. Type `Y`.
 
-**Result:** `CLAUDE.md`, `README.md`, `log.md`, `_templates/` and `_bases/`
+**Result:** `AGENTS.md`, `README.md`, `log.md`, `_templates/` and `_bases/`
 appear in Obsidian.
 
 **If it fails:** If you stopped the script with Ctrl+C, run the same command

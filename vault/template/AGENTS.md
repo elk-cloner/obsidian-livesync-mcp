@@ -6,6 +6,9 @@ This document is the contract between the vault and every skill.
 Read this document before you write to the vault.
 If a skill and this document disagree, obey this document.
 
+For each existing area, use `AGENTS.md`. If it is absent, use `CLAUDE.md`
+in that area for all reads and updates. Create new areas with `AGENTS.md`.
+
 Writing rules for this document and for all skills: see section 11.
 
 ## 1. Glossary
@@ -54,7 +57,7 @@ Link them with the `topics` field and the `projects` field. Do not nest them.
 Every area has this layout:
 
 ```
-CLAUDE.md     scope, current state, gaps
+AGENTS.md     scope, current state, gaps
 README.md     entry point for a human
 <area>.base   dashboard of the area
 sources/      inputs: books, courses, articles, repos, papers
@@ -180,9 +183,9 @@ updated: 2026-10-11
 
 ## 9. Write rules for skills
 
-1. Read the `CLAUDE.md` of the area before you write to the area.
+1. Read the `AGENTS.md` of the area before you write to the area.
 2. Create or append by default.
-3. Rewrite only these notes: `concepts/*`, `learning-path.md`, `README.md` of an area, `CLAUDE.md` of an area, the marker.
+3. Rewrite only these notes: `concepts/*`, `learning-path.md`, `README.md` of an area, `AGENTS.md` of an area, the marker.
 4. Before you rewrite a concept, show the change to the user. Wait for approval.
 5. After every write, append one line to the log. The time is UTC:
    `- YYYY-MM-DD HH:MM | <skill> | <created|updated|retracted|superseded> | [[<slug>]]`
@@ -201,11 +204,11 @@ outputs whose `drew_on` notes changed, concepts with three or more newer finding
 
 Semantic lint is a skill procedure. It proposes changes. It does not apply them without approval. It checks:
 contradictions between findings, concepts that are behind their findings, decisions whose basis changed,
-outputs that are stale, area `CLAUDE.md` that is behind the notes.
+outputs that are stale, area `AGENTS.md` that is behind the notes.
 
 ## 11. Writing rules for operating documents
 
-These rules apply to this document, to every area `CLAUDE.md`, and to every skill.
+These rules apply to this document, to every area `AGENTS.md`, and to every skill.
 They do not apply to the body of a note.
 
 1. Write one instruction per sentence.

@@ -2,7 +2,7 @@
 
 This folder has thirteen shared skills. They read and write a knowledge vault
 that follows the schema in
-[`../vault/template/CLAUDE.md`](../vault/template/CLAUDE.md).
+[`../vault/template/AGENTS.md`](../vault/template/AGENTS.md).
 
 Install the workflows as a native plugin. Connect your own vault separately.
 The plugin contains no server address, credentials or notes.
@@ -44,7 +44,8 @@ The plugin contains no server address, credentials or notes.
 ## Access to the vault
 
 Each skill first reads `references/access.md`. Then it reads the root
-`CLAUDE.md` of the vault. The skill uses one of two access modes:
+`AGENTS.md` of the vault. In each folder, the skills use `CLAUDE.md` if
+`AGENTS.md` is absent. The skill uses one of two access modes:
 
 | Mode | When | Vault | Dates |
 |---|---|---|---|
@@ -104,6 +105,7 @@ Do not assume background updates. See [marketplace documentation](https://develo
 In Claude on the web, add a custom connector under Customize → Connectors.
 Use the same MCP URL and Google account. In Plugins, upload
 `obsidian-claude.zip` where supported. Replace the upload for a new release.
+
 Check [account plugin availability](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
 in Desktop and Cowork. On iOS and Android check the remote connector and
 skills separately. If the plugin is unavailable, use the individual skill
@@ -198,7 +200,7 @@ device sync still require client checks. These are not end-to-end results.
 - `vault-lint/scripts/lint.py` is the only lint implementation. The MCP server
   puts it into its image for the `lint_vault` tool. Thus a change here goes to
   the server at the next `docker compose build mcp`.
-- The vault `CLAUDE.md` has priority over each skill. Change the schema there
+- The vault `AGENTS.md` has priority over each skill. Change the schema there
   first.
 
 ## Release (maintainers)

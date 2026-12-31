@@ -279,7 +279,7 @@ def sheet1():
     s.wire([(685, 760), (685, 870)], start=True)
 
     # Repo
-    s.box(60, 905, 210, 125, "VAULT/TEMPLATE", [("CLAUDE.md", "code"), ("_templates/", "code"),
+    s.box(60, 905, 210, 125, "VAULT/TEMPLATE", [("AGENTS.md", "code"), ("_templates/", "code"),
                                                  ("_bases/", "code")])
     s.text(165, 1052, "schema", "ann")
     s.box(295, 905, 185, 125, "SKILLS/", ["13 skills", "plugin or zips"])
@@ -396,11 +396,11 @@ def sheet3():
         ("srv", "WAIT FOR QUIET", ["no change for 30 s"], None),
         ("srv", "CONNECT THE VAULT", [("add to VAULTS", "code"), "start the bridge", "the mirror fills"], None),
         ("srv", "FIRST HISTORY COMMIT", [("/srv/git/<name>.git", "code")], None),
-        ("srv", "OFFER THE SCHEMA", ["if no root CLAUDE.md"], ("you", "seed it now? [Y/n]", "w")),
+        ("srv", "OFFER THE SCHEMA", ["if no root schema"], ("you", "seed it now? [Y/n]", "w")),
         ("you", "ANSWER Y", ["or --no-seed to skip"], ("srv", "Y", "w")),
         ("srv", "COPY THE SCHEMA", [("seed-vault.sh", "code"), "into the mirror", "the bridge sends it"],
          ("dev", "schema files", "c")),
-        ("dev", "FILES ARRIVE", [("CLAUDE.md", "code"), ("_templates/  _bases/", "code")], None),
+        ("dev", "FILES ARRIVE", [("AGENTS.md", "code"), ("_templates/  _bases/", "code")], None),
     ]
 
     head_y = 60
@@ -429,7 +429,7 @@ def sheet3():
               "the LiveSync settings into the database and uploads its notes. The server sees the device: "
               "notes, or a rewritten version document. It waits until the upload is quiet for 30 seconds. It "
               "adds the vault to VAULTS, starts the bridge, and the mirror fills. It makes the first history "
-              "commit. If the vault has no root CLAUDE.md, it offers the schema: seed it now? [Y/n]. You "
+              "commit. If the vault has no root schema, it offers the schema: seed it now? [Y/n]. You "
               "answer Y, or use --no-seed to skip. The server runs seed-vault.sh: the schema goes into the "
               "mirror, and the bridge sends the files to the device. Callout: the first device writes the "
               "LiveSync settings of the vault, and the bridge reads them. If the bridge connects first, the "

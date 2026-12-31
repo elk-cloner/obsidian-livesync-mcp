@@ -5,14 +5,14 @@ description: Capture one atomic finding (a fact, observation, insight, surprise)
 
 # vault-capture-finding
 
-Before you start: read `references/access.md` in this skill's folder. Then read the vault root `CLAUDE.md`.
+Before you start: read `references/access.md` in this skill's folder. Then read the vault schema as described there.
 This document describes only what is specific to this skill.
 
 ## Procedure
 
 ### Step 1: Resolve the area
 
-Apply the placement rule of the vault `CLAUDE.md`.
+Apply the placement rule of the vault `AGENTS.md`.
 If the content is a general truth, use the topic, even in a project session.
 If the type or the area is unclear, apply `vault-where`.
 

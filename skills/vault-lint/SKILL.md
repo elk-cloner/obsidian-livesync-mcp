@@ -5,7 +5,7 @@ description: Check the knowledge vault's health. Structural lint runs a script t
 
 # vault-lint
 
-Before you start: read `references/access.md` in this skill's folder. Then read the vault root `CLAUDE.md`.
+Before you start: read `references/access.md` in this skill's folder. Then read the vault schema as described there.
 This document describes only what is specific to this skill.
 
 ## Part A: Structural lint
@@ -65,7 +65,7 @@ For the area:
 2. **Concepts behind their findings.** For each concept, read the findings created after its `updated`. State in one sentence whether the page still holds. Propose `needs_review: true` where it does not.
 3. **Decisions whose basis moved.** For each active decision, check its `depends_on` notes for later changes or retractions. Propose a supersede or a re-confirmation.
 4. **Stale outputs.** For each output with `status: draft` or `final`, read `drew_on`. Propose `status: stale` where the answer would differ now.
-5. **Area CLAUDE.md drift.** Compare "Current state" and "Known gaps" with the open questions and the recent findings. Propose a rewrite of those two sections.
+5. **Area AGENTS.md drift.** Compare "Current state" and "Known gaps" with the open questions and the recent findings. Propose a rewrite of those two sections.
 
 Present the proposals as a numbered list with the evidence for each.
 Apply only the proposals that the user approves.

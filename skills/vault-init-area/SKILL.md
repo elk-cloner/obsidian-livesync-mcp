@@ -1,11 +1,11 @@
 ---
 name: vault-init-area
-description: "Create a new topic or project area in the knowledge vault with the base folder layout, an area CLAUDE.md, README.md, a dashboard Base, and (for topics) a learning-path stub; also sets the current-area marker. Use when the user starts learning a new subject or starts a project they want tracked: 'set up a topic for X', 'new project folder for Y', 'start tracking Z'. Not for individual notes; use the capture skills for those."
+description: "Create a new topic or project area in the knowledge vault with the base folder layout, an area AGENTS.md, README.md, a dashboard Base, and (for topics) a learning-path stub; also sets the current-area marker. Use when the user starts learning a new subject or starts a project they want tracked: 'set up a topic for X', 'new project folder for Y', 'start tracking Z'. Not for individual notes; use the capture skills for those."
 ---
 
 # vault-init-area
 
-Before you start: read `references/access.md` in this skill's folder. Then read the vault root `CLAUDE.md`.
+Before you start: read `references/access.md` in this skill's folder. Then read the vault schema as described there.
 This document describes only what is specific to this skill.
 
 ## Procedure
@@ -26,7 +26,7 @@ Do not create the area with empty fields that the user will not fill.
 
 ```
 <kind>s/<slug>/
-  CLAUDE.md
+  AGENTS.md
   README.md
   <slug>.base
   sources/  findings/  decisions/  concepts/  questions/  tasks/  outputs/
@@ -48,6 +48,9 @@ With the MCP tools, "copy" means: read the template with `read_note`, then creat
 ### Step 3: Copy the templates
 
 1. Copy `_templates/area-topic/` or `_templates/area-project/` into the new folder.
+   Copy only one instruction file. Prefer `AGENTS.md`. If only `CLAUDE.md`
+   exists, copy its contents to `AGENTS.md`. In the new copies, refer to the actual
+   vault root file and the new area file. Leave the source templates unchanged.
 2. For a project, move `architecture.md` into `concepts/`.
 3. Replace every `<slug>`, `<topic>`, `<project>` placeholder with the values from step 1.
 4. Fill "Scope" (topic) or "What it is" and "Repo" (project) from the user's answers.
@@ -58,7 +61,7 @@ With the MCP tools, "copy" means: read the template with `read_note`, then creat
 1. Append a log line.
 2. Set the marker to the new area.
 3. If the user named sources, offer `vault-ingest` for each one.
-4. If a linked area exists, add this area to the link list in that area's `CLAUDE.md`.
+4. If a linked area exists, add this area to the link list in that area's `AGENTS.md`.
 
 ## Rules
 

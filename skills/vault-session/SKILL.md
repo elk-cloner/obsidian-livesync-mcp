@@ -1,11 +1,11 @@
 ---
 name: vault-session
-description: "End-of-session review for the knowledge vault: read the whole conversation, propose a batch of writes (findings, decisions, records, questions, task updates, concept reviews, area CLAUDE.md state), and apply only what the user approves. Use when the user says 'wrap up', 'capture this session', 'save what we covered', 'end of session', or a long learning or build session winds down with several things worth filing. It runs structural lint before proposing and refreshes the area's Current state and Known gaps. Not for single captures (use the vault-capture-* skills)."
+description: "End-of-session review for the knowledge vault: read the whole conversation, propose a batch of writes (findings, decisions, records, questions, task updates, concept reviews, area AGENTS.md state), and apply only what the user approves. Use when the user says 'wrap up', 'capture this session', 'save what we covered', 'end of session', or a long learning or build session winds down with several things worth filing. It runs structural lint before proposing and refreshes the area's Current state and Known gaps. Not for single captures (use the vault-capture-* skills)."
 ---
 
 # vault-session
 
-Before you start: read `references/access.md` in this skill's folder. Then read the vault root `CLAUDE.md`.
+Before you start: read `references/access.md` in this skill's folder. Then read the vault schema as described there.
 This document describes only what is specific to this skill.
 
 ## Procedure
@@ -30,7 +30,7 @@ Group the items by area, then by type, in this order:
 5. tasks: created; status changed; completed
 6. concepts: `needs_review: true`; a rewrite only if the user consolidated out loud
 7. learning-path steps: topics only
-8. area `CLAUDE.md`: new "Current state" paragraph; new "Known gaps" list
+8. area `AGENTS.md`: new "Current state" paragraph; new "Known gaps" list
 
 ### Step 4: Present the plan
 
@@ -41,7 +41,7 @@ Ask the user to approve by number, all, or none.
 ### Step 5: Apply
 
 Write the approved items with the formats of the single-item skills, in this order:
-sources, findings, decisions, records, questions, tasks, concepts, learning path, area `CLAUDE.md`.
+sources, findings, decisions, records, questions, tasks, concepts, learning path, area `AGENTS.md`.
 Append a log line for each write.
 
 ### Step 6: Report

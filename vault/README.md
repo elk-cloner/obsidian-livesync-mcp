@@ -10,7 +10,7 @@ To set up the server and the first vault from the start, read
 | Path | Content |
 |---|---|
 | [`template/`](template) | The files that `seed-vault.sh` copies into a new vault. |
-| [`template/CLAUDE.md`](template/CLAUDE.md) | The schema itself: the contract between the vault and every skill. |
+| [`template/AGENTS.md`](template/AGENTS.md) | The schema itself: the contract between the vault and every skill. |
 | [`template/README.md`](template/README.md) | The start page for a human, inside each vault. |
 | [`examples/`](examples) | One topic and one project that use every note type. `seed-vault.sh` does not copy them. |
 
@@ -31,15 +31,15 @@ They can also show what you learned but did not use.
 
 Findings and decisions are append-only. You rewrite a concept when your
 understanding grows. The full rules are in
-[`template/CLAUDE.md`](template/CLAUDE.md).
+[`template/AGENTS.md`](template/AGENTS.md).
 
 ## Time
 
 Every date and time in a vault is UTC: the frontmatter, the file names and the
 log. Thus a phone and a laptop in different time zones always agree.
 
-- Claude gets the time from the `vault_now` tool of the MCP server.
-- On a local folder, Claude gets the time from `date -u`.
+- The agent gets the time from the `vault_now` tool of the MCP server.
+- On a local folder, the agent gets the time from `date -u`.
 
 The dashboards filter on the `created` and `updated` fields. They do not use
 the file times, because sync changes the file times on each device.
@@ -52,7 +52,7 @@ Run the scripts from `backend/`.
    details, read [`backend/docs/vaults.md`](../backend/docs/vaults.md).
    - **SCRIPT:** The script waits while you connect the first device. Then it
      connects the vault to the server.
-   - **SCRIPT:** If the vault has no `CLAUDE.md`, the script asks
+   - **SCRIPT:** If the vault has neither `AGENTS.md` nor `CLAUDE.md`, the script asks
      `Seed the knowledge vault schema now? [Y/n]`. Push Enter to seed it.
    - With the `--no-seed` option, or with no terminal, the script does not
      ask. It shows the seed command.
@@ -62,12 +62,23 @@ Run the scripts from `backend/`.
    settings do not sync.
    - **Settings → Core plugins → Templates → Template folder location:** `_templates`
    - **Settings → Files and links → Default location for new attachments:** `_attachments`
-4. **YOU:** Create the first area. Ask Claude: "set up a topic for <subject>".
+4. **YOU:** Create the first area. Ask your agent: "set up a topic for <subject>".
    The `vault-init-area` skill does this.
 
 If the schema in this folder changes, refresh the copy in a vault:
 `sudo ./scripts/seed-vault.sh <name> --upgrade`. This command replaces only
-the root `CLAUDE.md`, `_templates/` and `_bases/`.
+the root `AGENTS.md`, `_templates/` and `_bases/`.
+
+### Existing vaults
+
+Skills 1.2.0 and later prefer `AGENTS.md` at the root and in each area.
+They use `CLAUDE.md` where `AGENTS.md` is absent. You can keep existing file names.
+Update your skills and MCP server before you seed a new vault or upgrade.
+
+An upgrade adds the new root and template files. It leaves legacy files and
+existing areas in place. Review custom rules before upgrading. Merge any
+changes into the new files, then archive superseded copies outside the vault
+once all clients use the new names. Older clients may still read those copies.
 
 ## Use a local folder
 
@@ -97,7 +108,7 @@ with a dot. Thus on the devices:
 
 ## Upgrade the schema
 
-`CLAUDE.md` has a `Schema version:` line. A skill does not write to a vault
+`AGENTS.md` has a `Schema version:` line. A skill does not write to a vault
 if the vault has a version that the skill does not expect.
 
 To change the schema:

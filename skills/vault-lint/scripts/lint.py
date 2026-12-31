@@ -4,7 +4,7 @@
 Usage: lint.py <vault-root> [--json]
 
 Writes <vault-root>/lint-report.md and prints a summary. Exits 1 if it found
-issues. The checks are listed in the vault CLAUDE.md, section "Lint".
+issues. The checks are listed in the vault AGENTS.md, section "Lint".
 
 This is the only implementation. The vault-lint skill runs it as a script on a
 local folder, and the MCP server imports lint() for its lint_vault tool, so it
@@ -41,7 +41,7 @@ REQUIRED = ["type", "title", "area", "topics", "projects", "status", "created", 
 # .trash) are skipped everywhere, along with symlinks.
 SKIP_DIRS = {"_templates", "_bases", "_attachments", "_state"}
 # Operating documents, not notes.
-SKIP_FILES = {"lint-report.md", "log.md", "CLAUDE.md", "README.md"}
+SKIP_FILES = {"lint-report.md", "log.md", "AGENTS.md", "CLAUDE.md", "README.md"}
 LINK = re.compile(r"\[\[([^\]|#]+)(?:[#|][^\]]*)?\]\]")
 REPORT_NAME = "lint-report.md"
 

@@ -11,7 +11,7 @@
 #      first upload has settled.
 #   3. Wires the vault in: VAULTS in .env, its folder in VAULT_ROOT, local
 #      history, the GitHub repo if GIT_PUSH=github, and the bridge.
-#   4. If the vault has no CLAUDE.md yet, offers to seed the knowledge vault
+#   4. If the vault has neither AGENTS.md nor CLAUDE.md, offers to seed the knowledge vault
 #      schema (seed-vault.sh). With --no-seed, or when stdin is not a
 #      terminal, it prints the seed command instead.
 #
@@ -323,7 +323,7 @@ EOF
 
 # Step 4: the schema, only for a vault that has none yet. Asked only when
 # someone is at the terminal to answer.
-if [[ ! -e "$work/CLAUDE.md" ]]; then
+if [[ ! -e "$work/AGENTS.md" && ! -e "$work/CLAUDE.md" ]]; then
     if [[ $offer_seed -eq 1 && -t 0 ]]; then
         echo
         read -r -p "Seed the knowledge vault schema now? [Y/n] " answer

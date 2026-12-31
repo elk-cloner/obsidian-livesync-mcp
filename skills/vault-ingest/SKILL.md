@@ -5,7 +5,7 @@ description: Turn an input (a book, course, paper, article, repository, video, o
 
 # vault-ingest
 
-Before you start: read `references/access.md` in this skill's folder. Then read the vault root `CLAUDE.md`.
+Before you start: read `references/access.md` in this skill's folder. Then read the vault schema as described there.
 This document describes only what is specific to this skill.
 
 ## Procedure
@@ -14,7 +14,7 @@ This document describes only what is specific to this skill.
 
 - A source that teaches a subject goes in that topic.
 - A repo that is part of a project goes in that project.
-- If two topics use one book, put the note in the primary topic. Link it from the `CLAUDE.md` of the other topic.
+- If two topics use one book, put the note in the primary topic. Link it from the `AGENTS.md` of the other topic.
 
 ### Step 2: Collect the metadata
 
@@ -69,7 +69,7 @@ location_scheme:
 
 ### Step 6: Finish
 
-1. Add the source to "Sources in use" in the area `CLAUDE.md`.
+1. Add the source to "Sources in use" in the area `AGENTS.md`.
 2. Append a log line.
 3. Offer a `kind: read` task via `vault-task`.
 4. If the user asks for a summary, write it under "What it is". Do not create findings from it.

@@ -1,6 +1,6 @@
 # Topic: <slug>
 
-Read the vault `CLAUDE.md` before you write here.
+Read the vault `AGENTS.md` before you write here.
 
 ## Scope
 

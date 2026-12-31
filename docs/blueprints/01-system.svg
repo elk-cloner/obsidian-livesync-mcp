@@ -175,7 +175,7 @@
     <path class="w" d="M685 760 L685 870" marker-end="url(#aw)" marker-start="url(#aw)"/>
     <rect class="solid" x="60" y="905" width="210" height="125"/>
     <text class="lab" x="165.0" y="933" text-anchor="middle">VAULT/TEMPLATE</text>
-    <text class="code" x="165.0" y="957" text-anchor="middle">CLAUDE.md</text>
+    <text class="code" x="165.0" y="957" text-anchor="middle">AGENTS.md</text>
     <text class="code" x="165.0" y="977" text-anchor="middle">_templates/</text>
     <text class="code" x="165.0" y="997" text-anchor="middle">_bases/</text>
     <text class="ann" x="165" y="1052" text-anchor="middle">schema</text>

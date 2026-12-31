@@ -5,7 +5,7 @@ description: Create, update, complete, or list tasks in the knowledge vault. Use
 
 # vault-task
 
-Before you start: read `references/access.md` in this skill's folder. Then read the vault root `CLAUDE.md`.
+Before you start: read `references/access.md` in this skill's folder. Then read the vault schema as described there.
 This document describes only what is specific to this skill.
 
 ## Create

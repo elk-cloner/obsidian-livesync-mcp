@@ -5,7 +5,7 @@ description: "Maintain a topic's learning-path.md: the sequenced tutorial someon
 
 # vault-learning-path
 
-Before you start: read `references/access.md` in this skill's folder. Then read the vault root `CLAUDE.md`.
+Before you start: read `references/access.md` in this skill's folder. Then read the vault schema as described there.
 This document describes only what is specific to this skill.
 
 ## The page
@@ -26,7 +26,7 @@ The body is an ordered list of steps. Write the body of each step in plain prose
 
 ## Add a step
 
-1. Read the page and the area `CLAUDE.md`.
+1. Read the page and the area `AGENTS.md`.
 2. Place the step by prerequisites, not by the date it was learned.
 3. If the new step needs a concept with no step yet, say so. Offer to add that step first.
 4. Check that every linked note exists. `Concept` and `Source` are required. `Apply` is optional.

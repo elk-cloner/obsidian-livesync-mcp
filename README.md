@@ -67,10 +67,10 @@ tools, including `list_vaults`, `read_note`, `vault_now` and `write_note`.
 Start a new chat with the skills and vault tools enabled. Try:
 
 > List my Obsidian vaults. If there is more than one, ask me which to use.
-> Read the root CLAUDE.md and report its schema version. Do not write anything.
+> Read the root AGENTS.md (or CLAUDE.md if absent) and report its schema version. Do not write anything.
 
-Expect your vault name and **schema version 3**. Keep the file name
-`CLAUDE.md` even when using ChatGPT. Then test the workflow:
+Expect your vault name and **schema version 3**. Existing vaults can keep
+`CLAUDE.md`. The skills prefer `AGENTS.md` in each folder. Then test the workflow:
 
 > Use vault-where to classify “We chose SQLite for the prototype.”
 > Tell me the note type and why. Do not save it.
@@ -106,7 +106,7 @@ for each client. For Claude, use `obsidian-claude.zip` **or** the individual
 - The **backend** moves files between your devices, the mirror on the server,
   and connected assistants.
 - `seed-vault.sh` copies the **schema** from `vault/template` into each vault.
-  The schema is the root `CLAUDE.md`, the templates in `_templates` and the
+  The schema is the root `AGENTS.md`, the templates in `_templates` and the
   dashboards in `_bases`. Every note follows it.
 - The **skills** tell the assistant how to work inside the schema. A skill decides
   the note type of a piece of information and where it goes.

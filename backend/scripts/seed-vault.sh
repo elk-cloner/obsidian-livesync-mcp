@@ -12,7 +12,7 @@
 # The first seed refuses to overwrite anything: if any template file already
 # exists in the vault, it stops and lists them.
 #
-# --upgrade replaces only the files this repo owns: the root CLAUDE.md,
+# --upgrade replaces only the files this repo owns: the root AGENTS.md,
 # _templates/ and _bases/. It never touches areas, log.md, README.md or
 # _state/. It commits history before and after, so the previous files are one
 # `git checkout` away.
@@ -43,7 +43,7 @@ require_root
 TEMPLATE="$REPO_ROOT/vault/template"
 work="$VAULT_ROOT/$name"
 
-if [[ ! -f "$TEMPLATE/CLAUDE.md" ]]; then
+if [[ ! -f "$TEMPLATE/AGENTS.md" ]]; then
     echo "ERROR: no schema template at $TEMPLATE" >&2
     exit 1
 fi
@@ -63,7 +63,7 @@ template_files() {
         if [[ "$mode" == "seed" ]]; then
             find . -path ./.obsidian -prune -o -type f -print
         else
-            printf '%s\n' ./CLAUDE.md
+            printf '%s\n' ./AGENTS.md
             find ./_templates ./_bases -type f
         fi
     ) | sed 's|^\./||' | LC_ALL=C sort
@@ -86,6 +86,10 @@ place() {
 }
 
 files="$(template_files)"
+schema="$work/AGENTS.md"
+if [[ ! -e "$schema" && -e "$work/CLAUDE.md" ]]; then
+    schema="$work/CLAUDE.md"
+fi
 
 # place() writes as the containers' uid, so it needs every existing folder in
 # the vault to be theirs. They should be already; this repairs anything an
@@ -93,8 +97,8 @@ files="$(template_files)"
 own_by_vault_uid -R "$work"
 
 if [[ "$mode" == "seed" ]]; then
-    if [[ -e "$work/CLAUDE.md" ]]; then
-        echo "ERROR: $work already has a CLAUDE.md. To refresh the schema files, run:" >&2
+    if [[ -e "$schema" ]]; then
+        echo "ERROR: $work already has ${schema##*/}. To refresh the schema files, run:" >&2
         echo "  sudo ./scripts/seed-vault.sh $name --upgrade" >&2
         exit 1
     fi
@@ -124,14 +128,18 @@ open(path, "w", encoding="utf-8").write(text)
 PY
 
     count="$(wc -l <<< "$files" | tr -d ' ')"
-    echo "==> seeded $work with $count file(s), schema version $(schema_version "$TEMPLATE/CLAUDE.md")"
+    echo "==> seeded $work with $count file(s), schema version $(schema_version "$TEMPLATE/AGENTS.md")"
 else
-    if [[ ! -f "$work/CLAUDE.md" ]]; then
-        echo "ERROR: $work has no CLAUDE.md yet; seed it first: sudo ./scripts/seed-vault.sh $name" >&2
+    if [[ ! -f "$schema" ]]; then
+        echo "ERROR: $work has neither AGENTS.md nor CLAUDE.md; seed it first: sudo ./scripts/seed-vault.sh $name" >&2
         exit 1
     fi
-    old_version="$(schema_version "$work/CLAUDE.md")"
-    new_version="$(schema_version "$TEMPLATE/CLAUDE.md")"
+    old_version="$(schema_version "$schema")"
+    if [[ -z "$old_version" ]]; then
+        echo "ERROR: $schema lacks a Schema version line. Refusing to overwrite instructions." >&2
+        exit 1
+    fi
+    new_version="$(schema_version "$TEMPLATE/AGENTS.md")"
 
     history_repo_init "$name"
     history_commit "$name"   # snapshot of the current state, for undo
@@ -146,6 +154,10 @@ else
         changed=$((changed + 1))
     done <<< "$files"
     echo "==> $changed file(s) updated; schema version ${old_version:-unknown} -> ${new_version:-unknown}"
+    if [[ -e "$work/CLAUDE.md" ]]; then
+        echo "    Review any custom rules in CLAUDE.md and merge them into AGENTS.md."
+        echo "    Legacy files remain in place. Updated vault skills prefer AGENTS.md."
+    fi
     if [[ $changed -gt 0 ]]; then
         echo "    Files removed from the template are left in place; delete them by hand if unused."
     fi

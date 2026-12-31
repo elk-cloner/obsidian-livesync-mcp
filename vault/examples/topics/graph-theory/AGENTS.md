@@ -1,6 +1,6 @@
 # Topic: graph-theory
 
-Read the vault `CLAUDE.md` before you write here.
+Read the vault `AGENTS.md` before you write here.
 
 This area is an example. It lives in the repository under `vault/examples/` and is never seeded into a real vault.
 

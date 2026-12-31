@@ -25,7 +25,7 @@ FORBIDDEN = ["should", "simply", "just", "please", "easily", "obviously",
 
 # Files that follow their own rules (the vault schema, the skills, notes).
 EXCLUDE = ["*/SKILL.md", "*/references/*", "skills/_shared/*", "vault/examples/*",
-           "vault/template/_templates/*", "vault/template/CLAUDE.md",
+           "vault/template/_templates/*", "vault/template/AGENTS.md",
            "vault/template/log.md", "*/.claude/*", "*/dist/*", "*/node_modules/*"]
 
 ABBREVIATIONS = {"e.g.": "eg", "i.e.": "ie", "vs.": "vs", "approx.": "approx"}

@@ -1,8 +1,16 @@
 # Vault access
 
 Every vault skill obeys this document.
-The vault root `CLAUDE.md` defines the glossary, the schema and the write rules.
-If this document and the vault `CLAUDE.md` disagree, obey the vault `CLAUDE.md`.
+
+Resolve the file name separately for the vault root, each area and each area template.
+Use `AGENTS.md` first. Only if it is absent, use `CLAUDE.md` in the same folder.
+If a read fails for another reason, stop and report the error.
+In all skill steps, `AGENTS.md` means the file you found. Update that file in place.
+If both exist, use only `AGENTS.md`. If neither exists in an existing area or
+at the vault root, stop before writing and report the missing file.
+
+The vault root `AGENTS.md` defines the glossary, the schema and the write rules.
+If this document and the vault `AGENTS.md` disagree, obey the vault `AGENTS.md`.
 
 This file is copied into every skill from `skills/_shared/access.md` in the repository. Edit it there.
 
@@ -38,7 +46,7 @@ Use one mode for the whole session. Do not mix two vault roots.
 
 ### Confirm the schema
 
-Read the vault root `CLAUDE.md` once per session.
+Read the vault root `AGENTS.md` once per session.
 If it does not contain the line `Schema version: 3`, stop. Tell the user that this vault does not follow the schema these skills expect.
 
 ## 3. Find the area
@@ -50,7 +58,7 @@ Resolve the area in this order:
 3. The marker names the area. The marker is the note `_state/current-area.md` in both modes.
 4. None of the above: list `topics/` and `projects/`. Ask the user. Offer to set the marker.
 
-Before you write to an area, read its `CLAUDE.md`.
+Before you write to an area, read its `AGENTS.md`.
 
 ## 4. Get the date and the time
 
@@ -70,9 +78,9 @@ lint also writes a report. If a required tool is missing, skip the change
 and offer an unsaved draft. If a write fails, report what succeeded and what
 remains unconfirmed. Read back the target before retrying to avoid duplicates.
 
-Follow section "Write rules for skills" of the vault `CLAUDE.md`. In short:
+Follow section "Write rules for skills" of the vault `AGENTS.md`. In short:
 
-1. Create or append by default. Rewrite only the notes that the vault `CLAUDE.md` lists.
+1. Create or append by default. Rewrite only the notes that the vault `AGENTS.md` lists.
 2. After every write, append one line to `log.md` at the vault root.
 3. Do not delete a note.
 4. Do not create a link to a note that does not exist. If a note is missing, leave the field empty. Tell the user which note is missing.

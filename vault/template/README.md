@@ -1,6 +1,6 @@
 # Knowledge vault
 
-This is the start page for a human. If you are Claude, read `CLAUDE.md` first.
+This is the start page for a human. If you are an agent, read `AGENTS.md` first.
 
 ## Content of the vault
 
@@ -18,27 +18,27 @@ The repository that seeded this vault has worked examples in `vault/examples/`: 
 1. Copy `_templates/area-topic/` to `topics/<slug>/`.
 2. Create the folders `sources/ findings/ decisions/ concepts/ questions/ tasks/ outputs/`.
 3. Copy `_bases/topic-dashboard.base` to `topics/<slug>/<slug>.base`. Change its folder filter.
-4. Write the `CLAUDE.md` (scope, sources, projects that use the topic) and the `README.md`.
-5. If a project uses this topic, add the topic to the `CLAUDE.md` of that project.
+4. Write the `AGENTS.md` (scope, sources, projects that use the topic) and the `README.md`.
+5. If a project uses this topic, add the topic to the `AGENTS.md` of that project.
 
-Or ask Claude: "set up a topic for <subject>". The `vault-init-area` skill does the same steps.
+Or ask your agent: "set up a topic for <subject>". The `vault-init-area` skill does the same steps.
 
 ## Create a project
 
 1. Copy `_templates/area-project/` to `projects/<slug>/`. Move `architecture.md` into `concepts/`.
 2. Create the folders `sources/ findings/ decisions/ concepts/ questions/ tasks/ outputs/ records/`.
 3. Copy `_bases/project-dashboard.base` to `projects/<slug>/<slug>.base`. Change its folder filter.
-4. Write the `CLAUDE.md` (what the project is, the repo, the topics it uses) and the `README.md`.
-5. Add the project to the `CLAUDE.md` of each topic that it uses.
+4. Write the `AGENTS.md` (what the project is, the repo, the topics it uses) and the `README.md`.
+5. Add the project to the `AGENTS.md` of each topic that it uses.
 
-Or ask Claude: "new project folder for <name>".
+Or ask your agent: "new project folder for <name>".
 
 ## Find your way
 
 - `_bases/now.base` shows my current work in all areas.
-- Each area has a `README.md` and a `CLAUDE.md`. The `README.md` tells the story of the area. The `CLAUDE.md` gives its current state and its gaps.
+- Each area has a `README.md` and an `AGENTS.md`. The `README.md` tells the story of the area. The `AGENTS.md` gives its current state and its gaps.
 - `log.md` is the chronological record of each change that a skill made. The times are UTC.
-- `_state/current-area.md` names the default area for Claude.
+- `_state/current-area.md` names the default area for the agent.
 - The lint script writes `lint-report.md`. `_bases/lint-report.base` shows it.
 
 ## Rules

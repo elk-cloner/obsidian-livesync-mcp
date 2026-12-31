@@ -5,7 +5,7 @@ description: "Answer a question from the user's own knowledge vault (concepts, f
 
 # vault-brief
 
-Before you start: read `references/access.md` in this skill's folder. Then read the vault root `CLAUDE.md`.
+Before you start: read `references/access.md` in this skill's folder. Then read the vault schema as described there.
 This document describes only what is specific to this skill.
 
 ## Procedure
@@ -13,13 +13,13 @@ This document describes only what is specific to this skill.
 ### Step 1: Set the scope
 
 1. Resolve the area the user named, or the current area.
-2. Read its `CLAUDE.md`. Add the areas it links under "Topics that this project uses" or "Projects that use this topic".
+2. Read its `AGENTS.md`. Add the areas it links under "Topics that this project uses" or "Projects that use this topic".
 
 ### Step 2: Read
 
 Read in this order. Stop when the question is answered.
 
-1. The area `CLAUDE.md`: current state and gaps.
+1. The area `AGENTS.md`: current state and gaps.
 2. The concepts that match the question.
 3. The findings in `based_on` of those concepts, and the findings found by search on the key terms. Skip retracted findings.
 4. The active decisions on the subject.

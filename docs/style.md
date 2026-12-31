@@ -4,7 +4,7 @@ All documentation in this repository uses a project subset of
 **ASD-STE100 Simplified Technical English** (STE). STE makes text easy to read
 for all readers, also for readers whose first language is not English.
 
-The vault schema (`vault/template/CLAUDE.md`, section 11) and the skills use
+The vault schema (`vault/template/AGENTS.md`, section 11) and the skills use
 the same rules.
 
 Run the checker before you commit a document:
